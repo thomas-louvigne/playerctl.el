@@ -43,11 +43,16 @@
 
 (defun playerctl--command-with-arg (cmd arg msg)
   (let ((proc (start-process "playerctl.el" "*playerctl*" "playerctl" cmd arg)))
-    (if (equal cmd "status")
-        (set-process-filter proc (lambda
-                                  (proc line)
-                                  (message "Status : %s" line)))
-      (message msg))))
+    (cond
+     ((equal cmd "status")
+      (set-process-filter proc (lambda
+                                (proc line)
+                                (message "Status : %s" line))))
+     ((equal cmd "metadata")
+      (set-process-filter proc (lambda
+                                (proc line)
+                                (message "%s" (string-trim line)))))
+     (t (message msg)))))
 
 ;;;###autoload
 (defun playerctl-play-pause-song()
