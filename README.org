@@ -41,7 +41,6 @@ In your emacs.d/init.el :
   - ~[M-x] playerctl-seek-forward~ : Seeks forward
   - ~[M-x] playerctl-seek-backward~ : Seeks backward
   - ~[M-x] playerctl-metadata~ : Show metadata (player name, status, artist, album, and title)
+  - ~[M-x] playerctl-mode-line-mode~ : Show status / artist / song in the mode line (template: ~playerctl-mode-line-format~)
 * Need to do :
   - Write a true documentation
-  - Check if playerctl is installed
-  - Put status / artist / song in statusbar
