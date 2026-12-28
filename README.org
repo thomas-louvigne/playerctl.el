@@ -1,46 +1,43 @@
 #+TITLE: Playerctl.el
+
 * What
-  - [[https://github.com/acrisci/playerctl][Playerctl]], let you control your music player (Spotify, vlc, audacious, bmp, xmms2, and others) from shell.
-  - playerctl.el is just a simple binding to play your music from emacs
+  - [[https://github.com/altdesktop/playerctl][Playerctl]] lets you control your music player (Spotify, VLC, Audacious, BMP, XMMS2, and others) from the shell.
+  - playerctl.el is a simple binding to control your music from Emacs.
+  - Requires the ~playerctl~ executable in your ~PATH~.
 
 * Use
-In your emacs.d/init.el :
+In your ~init.el~:
 
 ** Classic install
-#+begin_example
-#+begin_src el
+#+begin_src emacs-lisp
 (require 'playerctl)
 (define-key global-map (kbd "C-c C-SPC") 'playerctl-play-pause-song)
 (define-key global-map (kbd "C-c C-n") 'playerctl-next-song)
-#+end_src el
-#+end_example
+#+end_src
 
 ** Use-package install
-#+begin_example
-#+begin_src el
+#+begin_src emacs-lisp
 (use-package playerctl
-  :bind(
-        ("C-c C-SPC" . playerctl-play-pause-song)
-        ("C-c C-n" . playerctl-next-song)
-        ("C-c C-p" . playerctl-previous-song)
-        ("C-c C-f" . playerctl-seek-foward)
-        ("C-c C-b" . playerctl-seek-backward)
-        )
-)
-#+end_src el
-#+end_example
+  :bind (("C-c C-SPC" . playerctl-play-pause-song)
+         ("C-c C-n" . playerctl-next-song)
+         ("C-c C-p" . playerctl-previous-song)
+         ("C-c C-f" . playerctl-seek-forward)
+         ("C-c C-b" . playerctl-seek-backward)))
+#+end_src
 
 ** Commands
-  - ~[M-x] playerctl-play-pause-song~ : Creat joy or stop noise
-  - ~[M-x] playerctl-next-song~ : change your univers
-  - ~[M-x] playerctl-previous-song~ : Your best wish was yesterday
-  - ~[M-x] playerctl-stop-song~ : Push back your brain in real world
-  - ~[M-x] playerctl-status~ : Give you the status of the player
-  - ~[M-x] playerctl-volume-up~ : Turn volume up
-  - ~[M-x] playerctl-volume-down~ : Turns volume down
-  - ~[M-x] playerctl-seek-forward~ : Seeks forward
-  - ~[M-x] playerctl-seek-backward~ : Seeks backward
-  - ~[M-x] playerctl-metadata~ : Show metadata (player name, status, artist, album, and title)
-  - ~[M-x] playerctl-mode-line-mode~ : Show status / artist / song in the mode line (template: ~playerctl-mode-line-format~)
-* Need to do :
-  - Write a true documentation
+  - ~M-x playerctl-play-pause-song~ : Create joy or stop noise
+  - ~M-x playerctl-next-song~ : Change your universe
+  - ~M-x playerctl-previous-song~ : Your best wish was yesterday
+  - ~M-x playerctl-stop-song~ : Push your brain back into the real world
+  - ~M-x playerctl-status~ : Show the status of the player
+  - ~M-x playerctl-volume-up~ : Turn volume up
+  - ~M-x playerctl-volume-down~ : Turn volume down
+  - ~M-x playerctl-seek-forward~ : Seek forward
+  - ~M-x playerctl-seek-backward~ : Seek backward
+  - ~M-x playerctl-metadata~ : Show metadata (player name, status, artist, album, and title)
+  - ~M-x playerctl-mode-line-mode~ : Show status / artist / title in the mode line
+
+** Customization
+  - ~playerctl-seek-seconds~ : Seconds to seek forward/backward (default ~10~)
+  - ~playerctl-mode-line-format~ : Mode line template, in ~playerctl --format~ syntax (default ~"{{ status }}: {{ artist }} - {{ title }}"~)
